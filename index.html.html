@@ -1,0 +1,787 @@
+.<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسجيل اليوميات والسُلف</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --info: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: #fff;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            padding: 9px 18px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--text);
+            border-radius: 6px;
+        }
+
+        nav button.active {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .card-header h2, .card > h2 {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .card > h2 {
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            background-color: var(--primary-light);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            padding: 11px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary);
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .badge-present { background-color: var(--success); }
+        .badge-half { background-color: var(--warning); }
+        .badge-night { background-color: var(--info); }
+        .badge-extra { background-color: var(--primary-light); }
+        .badge-absent { background-color: var(--danger); }
+
+        .positive { color: var(--success); font-weight: bold; }
+        .negative { color: var(--danger); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>نظام تسجيل اليوميات والسُلف</h1>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showSection('summary', this)">حسابات العمال</button>
+        <button onclick="showSection('attendance', this)">الحضور واليومية</button>
+        <button onclick="showSection('advances', this)">السُلف</button>
+        <button onclick="showSection('workers', this)">العمال والأسعار</button>
+    </nav>
+
+    <div class="container">
+        <!-- 1. ملخص حسابات العمال -->
+        <div id="summary" class="section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>إجمالي المستحق للعمال</h3>
+                    <p id="totalEarned">0 ج.م</p>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي السُلف المنصرفة</h3>
+                    <p id="totalAdvances">0 ج.م</p>
+                </div>
+                <div class="stat-card">
+                    <h3>الصافي المتبقي للعمال</h3>
+                    <p id="totalNet">0 ج.م</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>كشف حساب العمال</h2>
+                    <button class="btn btn-success" onclick="exportWagesCSV('summary')">تصدير Excel (CSV)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم العامل</th>
+                                <th>سعر اليومية</th>
+                                <th>سعر السهرة</th>
+                                <th>أيام النزول</th>
+                                <th>عدد السهرات</th>
+                                <th>إجمالي المستحق</th>
+                                <th>إجمالي السُلف</th>
+                                <th>الصافي المتبقي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. الحضور وتسجيل اليومية -->
+        <div id="attendance" class="section">
+            <div class="card">
+                <h2>تسجيل نزول اليومية / السهرة</h2>
+                <form onsubmit="addAttendance(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>العامل</label>
+                            <select id="attWorker" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>التاريخ</label>
+                            <input type="date" id="attDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>حالة النزول</label>
+                            <select id="attStatus">
+                                <option value="present">نزل (يومية كاملة)</option>
+                                <option value="half">نزل (نص يومية)</option>
+                                <option value="night">سهرة فقط</option>
+                                <option value="full_night">يومية + سهرة</option>
+                                <option value="absent">لم ينزل (غائب)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ملاحظة (اختياري)</label>
+                            <input type="text" id="attNote" placeholder="مثال: سهرة ليلية أو ملاحظة">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">حفظ التسجيل</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>سجل الحضور واليوميات والسهرات</h2>
+                    <button class="btn btn-success" onclick="exportWagesCSV('attendance')">تصدير Excel (CSV)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>العامل</th>
+                                <th>الحالة</th>
+                                <th>قيمة المستحق</th>
+                                <th>ملاحظة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. السلف -->
+        <div id="advances" class="section">
+            <div class="card">
+                <h2>تسجيل سُلفة</h2>
+                <form onsubmit="addAdvance(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>العامل</label>
+                            <select id="advWorker" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>مبلغ السُلفة (ج.م)</label>
+                            <input type="number" id="advAmount" min="1" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label>التاريخ</label>
+                            <input type="date" id="advDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ملاحظة (اختياري)</label>
+                            <input type="text" id="advNote" placeholder="مثال: سُلفة نقدية">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">تسجيل السُلفة</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>سجل السُلف</h2>
+                    <button class="btn btn-success" onclick="exportWagesCSV('advances')">تصدير Excel (CSV)</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>العامل</th>
+                                <th>المبلغ</th>
+                                <th>ملاحظة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="advancesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. العمال والأسعار -->
+        <div id="workers" class="section">
+            <div class="card">
+                <h2>إضافة عامل وتحديد سعر اليومية وسعر السهرة</h2>
+                <form onsubmit="addWorker(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>اسم العامل</label>
+                            <input type="text" id="wName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>سعر اليومية (ج.م)</label>
+                            <input type="number" id="wWage" min="0" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label>سعر السهرة (ج.م)</label>
+                            <input type="number" id="wNightWage" min="0" step="any" value="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">إضافة العامل</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>قائمة العمال وأسعار اليوميات والسهرات</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>سعر اليومية (ج.م)</th>
+                                <th>سعر السهرة (ج.م)</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let workers = JSON.parse(localStorage.getItem('wages_workers')) || [];
+        let attendance = JSON.parse(localStorage.getItem('wages_attendance')) || [];
+        let advances = JSON.parse(localStorage.getItem('wages_advances')) || [];
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('attDate').value = today;
+        document.getElementById('advDate').value = today;
+
+        function showSection(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+            refreshAll();
+        }
+
+        function saveAll() {
+            localStorage.setItem('wages_workers', JSON.stringify(workers));
+            localStorage.setItem('wages_attendance', JSON.stringify(attendance));
+            localStorage.setItem('wages_advances', JSON.stringify(advances));
+            refreshAll();
+        }
+
+        function getWorker(id) {
+            return workers.find(w => w.id === id);
+        }
+
+        function getDayFactor(status) {
+            if (status === 'present' || status === 'full_night') return 1;
+            if (status === 'half') return 0.5;
+            return 0;
+        }
+
+        function getNightCount(status) {
+            if (status === 'night' || status === 'full_night') return 1;
+            return 0;
+        }
+
+        function calcEntryAmount(worker, status) {
+            if (!worker) return 0;
+            const wage = parseFloat(worker.wage) || 0;
+            const nightWage = parseFloat(worker.nightWage) || 0;
+            return (wage * getDayFactor(status)) + (nightWage * getNightCount(status));
+        }
+
+        function getStatusText(status) {
+            if (status === 'present') return 'نزل (يومية كاملة)';
+            if (status === 'half') return 'نزل (نص يومية)';
+            if (status === 'night') return 'سهرة فقط';
+            if (status === 'full_night') return 'يومية + سهرة';
+            return 'لم ينزل (غائب)';
+        }
+
+        // --- العمال ---
+        function addWorker(e) {
+            e.preventDefault();
+            const name = document.getElementById('wName').value.trim();
+            const wage = parseFloat(document.getElementById('wWage').value);
+            const nightWage = parseFloat(document.getElementById('wNightWage').value) || 0;
+            if (!name || isNaN(wage)) return;
+
+            workers.push({
+                id: Date.now(),
+                name,
+                wage,
+                nightWage
+            });
+            saveAll();
+            e.target.reset();
+            document.getElementById('wNightWage').value = 0;
+        }
+
+        function updateWorkerRates(id, field, newVal) {
+            const val = parseFloat(newVal);
+            if (isNaN(val) || val < 0) return;
+            const w = getWorker(id);
+            if (w) {
+                w[field] = val;
+                saveAll();
+            }
+        }
+
+        function deleteWorker(id) {
+            workers = workers.filter(w => w.id !== id);
+            attendance = attendance.filter(a => a.workerId !== id);
+            advances = advances.filter(adv => adv.workerId !== id);
+            saveAll();
+        }
+
+        function populateWorkerSelects() {
+            const selects = [document.getElementById('attWorker'), document.getElementById('advWorker')];
+            selects.forEach(sel => {
+                const currentVal = sel.value;
+                sel.innerHTML = '';
+                if (workers.length === 0) {
+                    sel.innerHTML = '<option value="">أضف عاملاً أولاً</option>';
+                } else {
+                    workers.forEach(w => {
+                        const nw = parseFloat(w.nightWage) || 0;
+                        sel.innerHTML += `<option value="${w.id}">${w.name} (يومية: ${w.wage.toLocaleString()} | سهرة: ${nw.toLocaleString()})</option>`;
+                    });
+                    if (currentVal && workers.some(w => String(w.id) === String(currentVal))) {
+                        sel.value = currentVal;
+                    }
+                }
+            });
+        }
+
+        function renderWorkers() {
+            const tbody = document.getElementById('workersBody');
+            tbody.innerHTML = '';
+            if (workers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد عمال مسجلون بعد</td></tr>';
+                return;
+            }
+            workers.forEach(w => {
+                const nw = parseFloat(w.nightWage) || 0;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${w.name}</strong></td>
+                        <td>
+                            <input type="number" min="0" step="any" value="${w.wage}"
+                                onchange="updateWorkerRates(${w.id}, 'wage', this.value)" style="width:110px;"> ج.م
+                        </td>
+                        <td>
+                            <input type="number" min="0" step="any" value="${nw}"
+                                onchange="updateWorkerRates(${w.id}, 'nightWage', this.value)" style="width:110px;"> ج.م
+                        </td>
+                        <td><button class="btn btn-danger" onclick="deleteWorker(${w.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- الحضور واليومية والسهرات ---
+        function addAttendance(e) {
+            e.preventDefault();
+            const workerId = parseInt(document.getElementById('attWorker').value);
+            if (!workerId) {
+                alert('برجاء إضافة عامل أولاً من تبويب العمال والأسعار.');
+                return;
+            }
+            const date = document.getElementById('attDate').value;
+            const status = document.getElementById('attStatus').value;
+            const note = document.getElementById('attNote').value.trim();
+
+            attendance.unshift({
+                id: Date.now(),
+                workerId,
+                date,
+                status,
+                note
+            });
+            saveAll();
+            document.getElementById('attNote').value = '';
+            document.getElementById('attDate').value = today;
+        }
+
+        function deleteAttendance(id) {
+            attendance = attendance.filter(a => a.id !== id);
+            saveAll();
+        }
+
+        function renderAttendance() {
+            const tbody = document.getElementById('attendanceBody');
+            tbody.innerHTML = '';
+            if (attendance.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا توجد تسجيلات يوميات أو سهرات</td></tr>';
+                return;
+            }
+
+            attendance.forEach(a => {
+                const w = getWorker(a.workerId);
+                const wName = w ? w.name : 'عامل محذوف';
+                const amount = calcEntryAmount(w, a.status);
+
+                let badgeClass = 'badge-absent';
+                if (a.status === 'present') badgeClass = 'badge-present';
+                else if (a.status === 'half') badgeClass = 'badge-half';
+                else if (a.status === 'night') badgeClass = 'badge-night';
+                else if (a.status === 'full_night') badgeClass = 'badge-extra';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${a.date}</td>
+                        <td>${wName}</td>
+                        <td><span class="badge ${badgeClass}">${getStatusText(a.status)}</span></td>
+                        <td>${amount.toLocaleString()} ج.م</td>
+                        <td>${a.note || '-'}</td>
+                        <td><button class="btn btn-danger" onclick="deleteAttendance(${a.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- السلف ---
+        function addAdvance(e) {
+            e.preventDefault();
+            const workerId = parseInt(document.getElementById('advWorker').value);
+            if (!workerId) {
+                alert('برجاء إضافة عامل أولاً من تبويب العمال والأسعار.');
+                return;
+            }
+            const amount = parseFloat(document.getElementById('advAmount').value);
+            const date = document.getElementById('advDate').value;
+            const note = document.getElementById('advNote').value.trim();
+
+            if (isNaN(amount) || amount <= 0) return;
+
+            advances.unshift({
+                id: Date.now(),
+                workerId,
+                amount,
+                date,
+                note
+            });
+            saveAll();
+            document.getElementById('advAmount').value = '';
+            document.getElementById('advNote').value = '';
+            document.getElementById('advDate').value = today;
+        }
+
+        function deleteAdvance(id) {
+            advances = advances.filter(adv => adv.id !== id);
+            saveAll();
+        }
+
+        function renderAdvances() {
+            const tbody = document.getElementById('advancesBody');
+            tbody.innerHTML = '';
+            if (advances.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد سُلف مسجلة</td></tr>';
+                return;
+            }
+
+            advances.forEach(adv => {
+                const w = getWorker(adv.workerId);
+                const wName = w ? w.name : 'عامل محذوف';
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${adv.date}</td>
+                        <td>${wName}</td>
+                        <td>${adv.amount.toLocaleString()} ج.م</td>
+                        <td>${adv.note || '-'}</td>
+                        <td><button class="btn btn-danger" onclick="deleteAdvance(${adv.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- الملخص والحسابات ---
+        function renderSummary() {
+            const tbody = document.getElementById('summaryBody');
+            tbody.innerHTML = '';
+
+            let grandEarned = 0;
+            let grandAdvances = 0;
+
+            if (workers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">أضف عمالاً من تبويب "العمال والأسعار" لبدء الحساب</td></tr>';
+            } else {
+                workers.forEach(w => {
+                    const nw = parseFloat(w.nightWage) || 0;
+                    const wAtt = attendance.filter(a => a.workerId === w.id);
+                    const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
+                    const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
+                    const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
+
+                    const wAdv = advances.filter(adv => adv.workerId === w.id);
+                    const advTotal = wAdv.reduce((sum, adv) => sum + adv.amount, 0);
+
+                    const net = earned - advTotal;
+                    grandEarned += earned;
+                    grandAdvances += advTotal;
+
+                    const netClass = net >= 0 ? 'positive' : 'negative';
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><strong>${w.name}</strong></td>
+                            <td>${w.wage.toLocaleString()} ج.م</td>
+                            <td>${nw.toLocaleString()} ج.م</td>
+                            <td>${daysCount} يوم</td>
+                            <td>${nightsCount} سهرة</td>
+                            <td>${earned.toLocaleString()} ج.م</td>
+                            <td>${advTotal.toLocaleString()} ج.م</td>
+                            <td class="${netClass}">${net.toLocaleString()} ج.م</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            const grandNet = grandEarned - grandAdvances;
+            document.getElementById('totalEarned').innerText = grandEarned.toLocaleString() + ' ج.م';
+            document.getElementById('totalAdvances').innerText = grandAdvances.toLocaleString() + ' ج.م';
+            document.getElementById('totalNet').innerText = grandNet.toLocaleString() + ' ج.م';
+        }
+
+        // --- تصدير Excel (CSV) ---
+        function exportWagesCSV(type) {
+            let rows = [];
+            let filename = '';
+
+            if (type === 'summary') {
+                rows.push(['اسم العامل', 'سعر اليومية (ج.م)', 'سعر السهرة (ج.م)', 'أيام النزول', 'عدد السهرات', 'إجمالي المستحق (ج.م)', 'إجمالي السلف (ج.م)', 'الصافي المتبقي (ج.م)']);
+                workers.forEach(w => {
+                    const nw = parseFloat(w.nightWage) || 0;
+                    const wAtt = attendance.filter(a => a.workerId === w.id);
+                    const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
+                    const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
+                    const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
+                    const advTotal = advances.filter(adv => adv.workerId === w.id).reduce((sum, adv) => sum + adv.amount, 0);
+                    const net = earned - advTotal;
+                    rows.push([w.name, w.wage, nw, daysCount, nightsCount, earned, advTotal, net]);
+                });
+                filename = `كشف_حساب_العمال_${today}.csv`;
+            } else if (type === 'attendance') {
+                rows.push(['التاريخ', 'العامل', 'الحالة', 'قيمة المستحق (ج.م)', 'ملاحظة']);
+                attendance.forEach(a => {
+                    const w = getWorker(a.workerId);
+                    const wName = w ? w.name : 'عامل محذوف';
+                    const amount = calcEntryAmount(w, a.status);
+                    rows.push([a.date, wName, getStatusText(a.status), amount, a.note || '']);
+                });
+                filename = `سجل_اليوميات_والسهرات_${today}.csv`;
+            } else if (type === 'advances') {
+                rows.push(['التاريخ', 'العامل', 'المبلغ (ج.م)', 'ملاحظة']);
+                advances.forEach(adv => {
+                    const w = getWorker(adv.workerId);
+                    const wName = w ? w.name : 'عامل محذوف';
+                    rows.push([adv.date, wName, adv.amount, adv.note || '']);
+                });
+                filename = `سجل_السلف_${today}.csv`;
+            }
+
+            const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
+        function refreshAll() {
+            populateWorkerSelects();
+            renderWorkers();
+            renderAttendance();
+            renderAdvances();
+            renderSummary();
+        }
+
+        refreshAll();
+    </script>
+</body>
+</html>
