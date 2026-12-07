@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>GENERAL BUILDING - خارج الموقع وداخل الموقع</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #facc15;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --purple: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .brand-en {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-en span {
+            color: var(--accent);
+        }
+
+        .brand-ar {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .sub-title {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .mode-switch-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .mode-tab {
+            padding: 15px 18px;
+            border-radius: 10px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: 0.15s ease;
+        }
+
+        .mode-tab small {
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        .mode-tab.active-outside {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .mode-tab.active-inside {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 14px 16px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .card-header h3 {
+            font-size: 1.08rem;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #fff;
+            background-color: var(--primary-light);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover { opacity: 0.92; }
+        .btn-success { background-color: var(--success); }
+        .btn-danger { background-color: var(--danger); padding: 5px 10px; font-size: 0.8rem; }
+        .btn-secondary { background-color: #475569; }
+        .btn-warning { background-color: var(--warning); }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .toolbar input, .toolbar select {
+            flex: 1;
+            min-width: 170px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 11px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary);
+        }
+
+        .badge {
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .badge-waste { background-color: #be123c; }
+        .badge-rubble { background-color: var(--warning); }
+        .badge-both { background-color: var(--primary-light); }
+        .badge-sand { background-color: #b45309; }
+        .badge-bricks { background-color: var(--purple); }
+        .badge-cement { background-color: #334155; }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .ok { color: var(--success); }
+        .err { color: var(--danger); }
+
+        .capture-box {
+            background: var(--bg);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-en" dir="ltr"><span>GENERAL</span> BUILDING</div>
+        <div class="brand-ar">جنرال بيلدينج</div>
+        <div class="sub-title">اختر خارج الموقع أو داخل الموقع من الخانتين بالأعلى</div>
+    </header>
+
+    <div class="container">
+        <!-- الخانتان جنب بعض فوق -->
+        <div class="mode-switch-bar">
+            <button type="button" id="tabOutside" class="mode-tab active-outside" onclick="switchView('outside')">
+                <span>خارج الموقع</span>
+                <small>هالك • كسر • هالك وكسر</small>
+            </button>
+            <button type="button" id="tabInside" class="mode-tab" onclick="switchView('inside')">
+                <span>داخل الموقع</span>
+                <small>رمل • طوب • أسمنت</small>
+            </button>
+        </div>
+
+        <!-- شريط إعداد الإرسال الفوري والنسخ الاحتياطي -->
+        <div class="card">
+            <div class="btn-row" style="justify-content: space-between;">
+                <div class="btn-row">
+                    <button type="button" class="btn btn-secondary" onclick="resetAllDateTimes()">تحديث الوقت للآن</button>
+                    <button type="button" class="btn" onclick="toggleSyncConfig()">إعداد رابط الإرسال الفوري للابتوب الرئيسي</button>
+                </div>
+                <div class="btn-row">
+                    <button type="button" class="btn btn-warning" onclick="exportJson()">تصدير نسخة JSON</button>
+                    <label class="btn btn-secondary" style="cursor:pointer;">
+                        استيراد JSON
+                        <input type="file" accept=".json" onchange="importJson(event)" style="display:none;">
+                    </label>
+                </div>
+            </div>
+            <div id="sendStatus" class="status-msg"></div>
+
+            <div id="syncConfigBox" style="display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+                <div class="form-group">
+                    <label>رابط Google Apps Script (للمزامنة المباشرة مع اللابتوب الرئيسي)</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1; min-width:240px;">
+                        <button type="button" class="btn btn-success" onclick="saveWebhookUrl()">حفظ الرابط</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== صفحة خارج الموقع فقط ==================== -->
+        <div id="panelOutside" class="view-panel active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>إجمالي خارج الموقع</h3>
+                    <p id="statOutsideTotal">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>خارج الموقع اليوم</h3>
+                    <p id="statOutsideToday">0</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>تسجيل خروج عربية — خارج الموقع</h3>
+                </div>
+
+                <form id="outsideForm" onsubmit="addOutsideTrip(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>رقم العربية *</label>
+                            <input type="text" id="outCarNumber" placeholder="مثال: أ ب ج 1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم السواق *</label>
+                            <input type="text" id="outDriverName" placeholder="اكتب اسم السواق" required>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الحمولة</label>
+                            <select id="outLoadType">
+                                <option value="هالك">هالك</option>
+                                <option value="كسر">كسر</option>
+                                <option value="هالك وكسر">هالك وكسر</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>التاريخ *</label>
+                            <input type="date" id="outDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الوقت *</label>
+                            <input type="time" id="outTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ملاحظات (اختياري)</label>
+                            <input type="text" id="outNote" placeholder="ملاحظات إضافية">
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-success">تسجيل وإرسال — خارج الموقع</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="outsideCaptureArea" class="capture-box">
+                <div class="card" style="margin-bottom:0;">
+                    <div class="card-header">
+                        <h3>سجل خارج الموقع</h3>
+                        <button type="button" class="btn btn-success" onclick="saveSectionImage('outsideCaptureArea', 'خارج_الموقع')">حفظ خارج الموقع PNG</button>
+                    </div>
+
+                    <div class="toolbar">
+                        <input type="text" id="outSearch" placeholder="ابحث برقم العربية أو اسم السواق أو ملاحظة..." oninput="renderOutsideTrips()">
+                        <select id="outFilterType" onchange="renderOutsideTrips()">
+                            <option value="ALL">كل الأنواع</option>
+                            <option value="هالك">هالك</option>
+                            <option value="كسر">كسر</option>
+                            <option value="هالك وكسر">هالك وكسر</option>
+                        </select>
+                        <input type="date" id="outFilterDate" onchange="renderOutsideTrips()">
+                        <button type="button" class="btn btn-secondary" onclick="clearOutsideFilters()">إظهار الكل</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>رقم العربية</th>
+                                    <th>اسم السواق</th>
+                                    <th>نوع الحمولة</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>ملاحظات</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="outsideBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== صفحة داخل الموقع فقط ==================== -->
+        <div id="panelInside" class="view-panel">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>إجمالي داخل الموقع</h3>
+                    <p id="statInsideTotal">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>داخل الموقع اليوم</h3>
+                    <p id="statInsideToday">0</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>تسجيل حركة مواد — داخل الموقع</h3>
+                </div>
+
+                <form id="insideForm" onsubmit="addInsideTrip(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>رقم العربية *</label>
+                            <input type="text" id="inCarNumber" placeholder="مثال: أ ب ج 1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم السواق *</label>
+                            <input type="text" id="inDriverName" placeholder="اكتب اسم السواق" required>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الحمولة</label>
+                            <select id="inLoadType" onchange="updateInsideQtyLabel()">
+                                <option value="رمل">رمل</option>
+                                <option value="طوب">طوب</option>
+                                <option value="أسمنت">أسمنت</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="inQtyLabel">الكمية (متر)</label>
+                            <input type="number" id="inQty" min="0" step="any" placeholder="مثال: 12">
+                        </div>
+                        <div class="form-group">
+                            <label>التاريخ *</label>
+                            <input type="date" id="inDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الوقت *</label>
+                            <input type="time" id="inTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ملاحظات (اختياري)</label>
+                            <input type="text" id="inNote" placeholder="ملاحظات إضافية">
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-success">تسجيل وإرسال — داخل الموقع</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="insideCaptureArea" class="capture-box">
+                <div class="card" style="margin-bottom:0;">
+                    <div class="card-header">
+                        <h3>سجل داخل الموقع</h3>
+                        <button type="button" class="btn btn-success" onclick="saveSectionImage('insideCaptureArea', 'داخل_الموقع')">حفظ داخل الموقع PNG</button>
+                    </div>
+
+                    <div class="toolbar">
+                        <input type="text" id="inSearch" placeholder="ابحث برقم العربية أو اسم السواق أو الكمية أو ملاحظة..." oninput="renderInsideTrips()">
+                        <select id="inFilterType" onchange="renderInsideTrips()">
+                            <option value="ALL">كل الأنواع</option>
+                            <option value="رمل">رمل</option>
+                            <option value="طوب">طوب</option>
+                            <option value="أسمنت">أسمنت</option>
+                        </select>
+                        <input type="date" id="inFilterDate" onchange="renderInsideTrips()">
+                        <button type="button" class="btn btn-secondary" onclick="clearInsideFilters()">إظهار الكل</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>رقم العربية</th>
+                                    <th>اسم السواق</th>
+                                    <th>نوع الحمولة</th>
+                                    <th>الكمية</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>ملاحظات</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="insideBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'gb_separate_outside_inside_v1';
+        const WEBHOOK_KEY = 'gb_trips_webhook_url_v1';
+        const ACTIVE_TAB_KEY = 'gb_active_mode_tab_v1';
+
+        let store = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            outside: [],
+            inside: []
+        };
+        if (!Array.isArray(store.outside)) store.outside = [];
+        if (!Array.isArray(store.inside)) store.inside = [];
+
+        let webhookUrl = localStorage.getItem(WEBHOOK_KEY) || '';
+
+        function switchView(mode) {
+            const isOutside = mode === 'outside';
+
+            document.getElementById('tabOutside').className =
+                'mode-tab' + (isOutside ? ' active-outside' : '');
+            document.getElementById('tabInside').className =
+                'mode-tab' + (!isOutside ? ' active-inside' : '');
+
+            document.getElementById('panelOutside').className =
+                'view-panel' + (isOutside ? ' active' : '');
+            document.getElementById('panelInside').className =
+                'view-panel' + (!isOutside ? ' active' : '');
+
+            localStorage.setItem(ACTIVE_TAB_KEY, mode);
+        }
+
+        function getTodayStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function getNowTimeStr() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${hh}:${mm}`;
+        }
+
+        function resetAllDateTimes() {
+            const today = getTodayStr();
+            const timeNow = getNowTimeStr();
+
+            document.getElementById('outDate').value = today;
+            document.getElementById('outTime').value = timeNow;
+            document.getElementById('inDate').value = today;
+            document.getElementById('inTime').value = timeNow;
+        }
+
+        function updateInsideQtyLabel() {
+            const type = document.getElementById('inLoadType').value;
+            const label = document.getElementById('inQtyLabel');
+            const input = document.getElementById('inQty');
+
+            if (type === 'رمل') {
+                label.textContent = 'الكمية (متر)';
+                input.placeholder = 'مثال: 12';
+            } else {
+                label.textContent = 'الكمية (وحدة)';
+                input.placeholder = 'مثال: 1000';
+            }
+        }
+
+        function formatQty(type, qty) {
+            if (qty === '' || qty === null || qty === undefined || isNaN(Number(qty)) || Number(qty) <= 0) {
+                return '-';
+            }
+            const num = Number(qty).toLocaleString();
+            if (type === 'رمل') return `${num} متر`;
+            if (type === 'طوب' || type === 'أسمنت') return `${num} وحدة`;
+            return num;
+        }
+
+        function toggleSyncConfig() {
+            const box = document.getElementById('syncConfigBox');
+            const input = document.getElementById('webhookUrlInput');
+            input.value = webhookUrl;
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function saveWebhookUrl() {
+            webhookUrl = document.getElementById('webhookUrlInput').value.trim();
+            localStorage.setItem(WEBHOOK_KEY, webhookUrl);
+            setStatus('تم حفظ رابط الإرسال الفوري بنجاح.', true);
+        }
+
+        function setStatus(msg, isOk) {
+            const el = document.getElementById('sendStatus');
+            el.textContent = msg;
+            el.className = 'status-msg ' + (isOk ? 'ok' : 'err');
+        }
+
+        function saveLocal() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        }
+
+        async function sendToMainLaptop(record) {
+            if (!webhookUrl) {
+                setStatus('تم الحفظ محلياً. (أضف رابط Apps Script من "إعداد رابط الإرسال الفوري للابتوب الرئيسي" للإرسال المباشر)', true);
+                return;
+            }
+            try {
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                });
+                setStatus('تم التسجيل والإرسال فوراً إلى اللابتوب الرئيسي.', true);
+            } catch (err) {
+                setStatus('تم الحفظ محلياً، وتعذر الاتصال الفوري بالرابط حالياً.', false);
+            }
+        }
+
+        async function addOutsideTrip(e) {
+            e.preventDefault();
+            const carNumber = document.getElementById('outCarNumber').value.trim();
+            const driverName = document.getElementById('outDriverName').value.trim();
+            const loadType = document.getElementById('outLoadType').value;
+            const date = document.getElementById('outDate').value;
+            const time = document.getElementById('outTime').value;
+            const note = document.getElementById('outNote').value.trim();
+
+            if (!carNumber || !driverName || !date || !time) return;
+
+            const item = {
+                id: Date.now(),
+                section: 'خارج الموقع',
+                carNumber,
+                driverName,
+                loadType,
+                quantity: '',
+                quantityDisplay: '-',
+                date,
+                time,
+                note,
+                createdAt: new Date().toISOString()
+            };
+
+            store.outside.unshift(item);
+            saveLocal();
+            renderAll();
+
+            document.getElementById('outCarNumber').value = '';
+            document.getElementById('outDriverName').value = '';
+            document.getElementById('outNote').value = '';
+            resetAllDateTimes();
+
+            await sendToMainLaptop(item);
+        }
+
+        async function addInsideTrip(e) {
+            e.preventDefault();
+            const carNumber = document.getElementById('inCarNumber').value.trim();
+            const driverName = document.getElementById('inDriverName').value.trim();
+            const loadType = document.getElementById('inLoadType').value;
+            const rawQty = document.getElementById('inQty').value.trim();
+            const quantity = rawQty === '' ? '' : parseFloat(rawQty);
+            const date = document.getElementById('inDate').value;
+            const time = document.getElementById('inTime').value;
+            const note = document.getElementById('inNote').value.trim();
+
+            if (!carNumber || !driverName || !date || !time) return;
+
+            const item = {
+                id: Date.now(),
+                section: 'داخل الموقع',
+                carNumber,
+                driverName,
+                loadType,
+                quantity,
+                quantityDisplay: formatQty(loadType, quantity),
+                date,
+                time,
+                note,
+                createdAt: new Date().toISOString()
+            };
+
+            store.inside.unshift(item);
+            saveLocal();
+            renderAll();
+
+            document.getElementById('inCarNumber').value = '';
+            document.getElementById('inDriverName').value = '';
+            document.getElementById('inQty').value = '';
+            document.getElementById('inNote').value = '';
+            resetAllDateTimes();
+
+            await sendToMainLaptop(item);
+        }
+
+        function deleteOutsideTrip(id) {
+            store.outside = store.outside.filter(t => t.id !== id);
+            saveLocal();
+            renderAll();
+        }
+
+        function deleteInsideTrip(id) {
+            store.inside = store.inside.filter(t => t.id !== id);
+            saveLocal();
+            renderAll();
+        }
+
+        function getBadgeClass(type) {
+            if (type === 'هالك') return 'badge-waste';
+            if (type === 'كسر') return 'badge-rubble';
+            if (type === 'هالك وكسر') return 'badge-both';
+            if (type === 'رمل') return 'badge-sand';
+            if (type === 'طوب') return 'badge-bricks';
+            if (type === 'أسمنت') return 'badge-cement';
+            return 'badge-both';
+        }
+
+        function renderStats() {
+            const today = getTodayStr();
+            document.getElementById('statOutsideTotal').textContent = store.outside.length;
+            document.getElementById('statOutsideToday').textContent = store.outside.filter(t => t.date === today).length;
+            document.getElementById('statInsideTotal').textContent = store.inside.length;
+            document.getElementById('statInsideToday').textContent = store.inside.filter(t => t.date === today).length;
+        }
+
+        function renderOutsideTrips() {
+            const q = document.getElementById('outSearch').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('outFilterType').value;
+            const dateFilter = document.getElementById('outFilterDate').value;
+
+            const filtered = store.outside.filter(t => {
+                const matchText = !q ||
+                    t.carNumber.toLowerCase().includes(q) ||
+                    t.driverName.toLowerCase().includes(q) ||
+                    t.loadType.toLowerCase().includes(q) ||
+                    (t.note && t.note.toLowerCase().includes(q));
+                const matchType = typeFilter === 'ALL' || t.loadType === typeFilter;
+                const matchDate = !dateFilter || t.date === dateFilter;
+                return matchText && matchType && matchDate;
+            });
+
+            const tbody = document.getElementById('outsideBody');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">لا توجد بيانات في خارج الموقع</td></tr>';
+                return;
+            }
+
+            filtered.forEach((t, idx) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${t.carNumber}</strong></td>
+                        <td>${t.driverName}</td>
+                        <td><span class="badge ${getBadgeClass(t.loadType)}">${t.loadType}</span></td>
+                        <td>${t.date}</td>
+                        <td dir="ltr">${t.time}</td>
+                        <td>${t.note || '-'}</td>
+                        <td><button type="button" class="btn btn-danger" onclick="deleteOutsideTrip(${t.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderInsideTrips() {
+            const q = document.getElementById('inSearch').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('inFilterType').value;
+            const dateFilter = document.getElementById('inFilterDate').value;
+
+            const filtered = store.inside.filter(t => {
+                const qtyText = t.quantityDisplay || formatQty(t.loadType, t.quantity);
+                const matchText = !q ||
+                    t.carNumber.toLowerCase().includes(q) ||
+                    t.driverName.toLowerCase().includes(q) ||
+                    t.loadType.toLowerCase().includes(q) ||
+                    qtyText.toLowerCase().includes(q) ||
+                    (t.note && t.note.toLowerCase().includes(q));
+                const matchType = typeFilter === 'ALL' || t.loadType === typeFilter;
+                const matchDate = !dateFilter || t.date === dateFilter;
+                return matchText && matchType && matchDate;
+            });
+
+            const tbody = document.getElementById('insideBody');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">لا توجد بيانات في داخل الموقع</td></tr>';
+                return;
+            }
+
+            filtered.forEach((t, idx) => {
+                const qtyText = t.quantityDisplay || formatQty(t.loadType, t.quantity);
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${t.carNumber}</strong></td>
+                        <td>${t.driverName}</td>
+                        <td><span class="badge ${getBadgeClass(t.loadType)}">${t.loadType}</span></td>
+                        <td><strong>${qtyText}</strong></td>
+                        <td>${t.date}</td>
+                        <td dir="ltr">${t.time}</td>
+                        <td>${t.note || '-'}</td>
+                        <td><button type="button" class="btn btn-danger" onclick="deleteInsideTrip(${t.id})">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function clearOutsideFilters() {
+            document.getElementById('outSearch').value = '';
+            document.getElementById('outFilterType').value = 'ALL';
+            document.getElementById('outFilterDate').value = '';
+            renderOutsideTrips();
+        }
+
+        function clearInsideFilters() {
+            document.getElementById('inSearch').value = '';
+            document.getElementById('inFilterType').value = 'ALL';
+            document.getElementById('inFilterDate').value = '';
+            renderInsideTrips();
+        }
+
+        async function saveSectionImage(areaId, prefix) {
+            const el = document.getElementById(areaId);
+            if (!el || typeof html2canvas !== 'function') return;
+
+            const btns = el.querySelectorAll('button');
+            const prev = [];
+            btns.forEach(b => { prev.push(b.style.display); b.style.display = 'none'; });
+
+            try {
+                const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#f1f5f9' });
+                const link = document.createElement('a');
+                link.download = `${prefix}_${getTodayStr()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } finally {
+                btns.forEach((b, i) => { b.style.display = prev[i]; });
+            }
+        }
+
+        function exportJson() {
+            const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `GENERAL_BUILDING_${getTodayStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const imported = JSON.parse(evt.target.result);
+                    if (imported && Array.isArray(imported.outside) && Array.isArray(imported.inside)) {
+                        store = imported;
+                    } else if (Array.isArray(imported)) {
+                        store.outside = imported.filter(x => x.section === 'خارج الموقع');
+                        store.inside = imported.filter(x => x.section === 'داخل الموقع');
+                    } else {
+                        setStatus('ملف JSON غير متوافق.', false);
+                        return;
+                    }
+                    saveLocal();
+                    renderAll();
+                    setStatus('تم استيراد البيانات بنجاح.', true);
+                } catch {
+                    setStatus('ملف JSON غير صالح.', false);
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function renderAll() {
+            renderStats();
+            renderOutsideTrips();
+            renderInsideTrips();
+        }
+
+        const savedTab = localStorage.getItem(ACTIVE_TAB_KEY) || 'outside';
+        switchView(savedTab);
+        resetAllDateTimes();
+        updateInsideQtyLabel();
+        renderAll();
+    </script>
+</body>
+</html>
