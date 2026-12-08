@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام تسجيل اليوميات والسُلف - ENG NABIL | LOGIC CODE</title>
+    <title>نظام تسجيل اليوميات والسُلف</title>
     <style>
         :root {
             --primary: #1e3a8a;
             --primary-light: #2563eb;
-            --accent: #0ea5e9;
             --bg: #f1f5f9;
             --card: #ffffff;
             --text: #0f172a;
@@ -33,10 +32,9 @@
             line-height: 1.6;
             position: relative;
             min-height: 100vh;
-            padding-bottom: 60px;
         }
 
-        /* العلامة المائية في الخلفية */
+        /* العلامة المائية النصية في الخلفية */
         .watermark-overlay {
             position: fixed;
             inset: 0;
@@ -44,82 +42,44 @@
             user-select: none;
             z-index: 9999;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             align-items: center;
             justify-items: center;
             overflow: hidden;
-            opacity: 0.05;
-        }
-
-        .watermark-overlay .wm-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transform: rotate(-25deg);
-            white-space: nowrap;
-        }
-
-        .watermark-overlay img {
-            width: 45px;
-            height: 45px;
-            margin-bottom: 4px;
+            opacity: 0.06;
         }
 
         .watermark-overlay span {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 800;
             color: var(--primary);
+            transform: rotate(-25deg);
+            white-space: nowrap;
             letter-spacing: 1px;
         }
 
         header {
             background-color: var(--primary);
             color: #fff;
-            padding: 1.2rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            padding: 1.2rem;
+            text-align: center;
             position: relative;
             z-index: 2;
-            border-bottom: 3px solid var(--accent);
-        }
-
-        .header-logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .app-logo {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            border-radius: 8px;
-            background: #fff;
-            padding: 4px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-titles {
-            text-align: right;
         }
 
         header h1 {
             font-size: 1.5rem;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
         .header-badge {
             display: inline-block;
-            font-size: 0.8rem;
-            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.78rem;
+            background: rgba(255, 255, 255, 0.16);
             color: #fff;
-            padding: 3px 12px;
+            padding: 2px 10px;
             border-radius: 999px;
             letter-spacing: 0.5px;
-            font-weight: 600;
         }
 
         nav {
@@ -143,16 +103,11 @@
             font-weight: bold;
             color: var(--text);
             border-radius: 6px;
-            transition: all 0.2s ease;
         }
 
         nav button.active {
             background-color: var(--primary);
             color: #fff;
-        }
-
-        nav button:hover:not(.active) {
-            background-color: #f1f5f9;
         }
 
         .container {
@@ -316,50 +271,16 @@
 
         .positive { color: var(--success); font-weight: bold; }
         .negative { color: var(--danger); font-weight: bold; }
-
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 12px;
-            font-size: 0.85rem;
-            color: var(--muted);
-            z-index: 3;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-        }
-
-        footer img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
-        }
-
-        footer strong {
-            color: var(--primary);
-        }
     </style>
 </head>
 <body>
 
-    <!-- طبقة العلامة المائية باللوجو والاسم في الخلفية -->
+    <!-- طبقة العلامة المائية في الخلفية -->
     <div class="watermark-overlay" id="watermarkOverlay" aria-hidden="true"></div>
 
     <header>
-        <div class="header-logo-container">
-            <!-- استبدل مسار الصورة بـ REF52B0003.jpg أو اسم اللوجو في نفس المجلد -->
-            <img src="REF52B0003.jpg" alt="Logo" class="app-logo">
-            <div class="header-titles">
-                <h1>نظام تسجيل اليوميات والسُلف</h1>
-                <div class="header-badge">ENG NABIL | LOGIC CODE</div>
-            </div>
-        </div>
+        <h1>نظام تسجيل اليوميات والسُلف</h1>
+        <div class="header-badge">ENG NABIL | LOGIC CODE</div>
     </header>
 
     <nav>
@@ -559,33 +480,17 @@
         </div>
     </div>
 
-    <footer>
-        <img src="REF52B0003.jpg" alt="Logo Small">
-        تم تطوير النظام بواسطة <strong>ENG NABIL | LOGIC CODE</strong>
-    </footer>
-
     <script>
-        const LOGO_SRC = 'REF52B0003.jpg';
-        const APP_NAME = 'ENG NABIL | LOGIC CODE';
+        const WATERMARK_TEXT = 'ENG NABIL | LOGIC CODE';
 
         function buildWatermarkGrid() {
             const overlay = document.getElementById('watermarkOverlay');
             overlay.innerHTML = '';
-            const count = Math.ceil((window.innerWidth * window.innerHeight) / 48000) + 10;
+            const count = Math.ceil((window.innerWidth * window.innerHeight) / 42000) + 12;
             for (let i = 0; i < count; i++) {
-                const item = document.createElement('div');
-                item.className = 'wm-item';
-                
-                const img = document.createElement('img');
-                img.src = LOGO_SRC;
-                img.alt = 'WM Logo';
-                
                 const span = document.createElement('span');
-                span.textContent = APP_NAME;
-                
-                item.appendChild(img);
-                item.appendChild(span);
-                overlay.appendChild(item);
+                span.textContent = WATERMARK_TEXT;
+                overlay.appendChild(span);
             }
         }
 
@@ -928,7 +833,7 @@
             }
 
             rows.push([]);
-            rows.push(['Watermark', APP_NAME]);
+            rows.push(['Watermark', WATERMARK_TEXT]);
 
             const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
