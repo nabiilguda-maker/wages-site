@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام تسجيل اليوميات والسُلف</title>
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="GENERAL BUILDING">
+    <link rel="icon" type="image/jpeg" href="logo.png.jpeg">
+    <link rel="apple-touch-icon" href="logo.png.jpeg">
+    <title>نظام تسجيل اليوميات والسُلف - GENERAL BUILDING</title>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -61,15 +66,32 @@
         header {
             background-color: var(--primary);
             color: #fff;
-            padding: 1.2rem;
+            padding: 1.1rem 1.2rem;
             text-align: center;
             position: relative;
             z-index: 2;
         }
 
-        header h1 {
-            font-size: 1.5rem;
+        .header-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             margin-bottom: 4px;
+        }
+
+        .header-logo {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #0b132b;
+            padding: 2px;
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            text-align: right;
         }
 
         .header-badge {
@@ -279,7 +301,10 @@
     <div class="watermark-overlay" id="watermarkOverlay" aria-hidden="true"></div>
 
     <header>
-        <h1>نظام تسجيل اليوميات والسُلف</h1>
+        <div class="header-brand">
+            <img src="logo.png.jpeg" alt="GENERAL BUILDING" class="header-logo" onerror="this.style.display='none'">
+            <h1>نظام تسجيل اليوميات والسُلف</h1>
+        </div>
         <div class="header-badge">ENG NABIL | LOGIC CODE</div>
     </header>
 
@@ -482,6 +507,7 @@
 
     <script>
         const WATERMARK_TEXT = 'ENG NABIL | LOGIC CODE';
+        const APP_ICON_SRC = 'logo.png.jpeg';
 
         function buildWatermarkGrid() {
             const overlay = document.getElementById('watermarkOverlay');
@@ -494,7 +520,31 @@
             }
         }
 
+        function setupManifestIcon() {
+            const manifest = {
+                name: 'نظام تسجيل اليوميات والسُلف - GENERAL BUILDING',
+                short_name: 'GENERAL BUILDING',
+                start_url: './',
+                display: 'standalone',
+                background_color: '#1e3a8a',
+                theme_color: '#1e3a8a',
+                icons: [
+                    {
+                        src: APP_ICON_SRC,
+                        sizes: '512x512',
+                        type: 'image/jpeg'
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(blob);
+            document.head.appendChild(manifestLink);
+        }
+
         buildWatermarkGrid();
+        setupManifestIcon();
         window.addEventListener('resize', buildWatermarkGrid);
 
         let workers = JSON.parse(localStorage.getItem('wages_workers')) || [];
