@@ -1,9 +1,9 @@
-.<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام تسجيل اليوميات والسُلف</title>
+    <title>نظام تسجيل اليوميات والسُلف - ENG Nabil</title>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -30,6 +30,33 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* العلامة المائية على الشاشة بالكامل */
+        .watermark-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            user-select: none;
+            z-index: 9999;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            align-items: center;
+            justify-items: center;
+            overflow: hidden;
+            opacity: 0.07;
+        }
+
+        .watermark-overlay span {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--primary);
+            transform: rotate(-28deg);
+            white-space: nowrap;
         }
 
         header {
@@ -37,6 +64,18 @@
             color: #fff;
             padding: 1rem 1.5rem;
             text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
         }
 
         nav {
@@ -47,6 +86,8 @@
             padding: 10px;
             border-bottom: 1px solid var(--border);
             flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
         }
 
         nav button {
@@ -69,6 +110,8 @@
             max-width: 1150px;
             margin: 20px auto;
             padding: 0 15px;
+            position: relative;
+            z-index: 2;
         }
 
         .section {
@@ -224,12 +267,35 @@
 
         .positive { color: var(--success); font-weight: bold; }
         .negative { color: var(--danger); font-weight: bold; }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.92);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            z-index: 3;
+        }
+
+        footer strong {
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
     </style>
 </head>
 <body>
 
+    <!-- طبقة العلامة المائية -->
+    <div class="watermark-overlay" id="watermarkOverlay" aria-hidden="true"></div>
+
     <header>
         <h1>نظام تسجيل اليوميات والسُلف</h1>
+        <div class="header-badge">ENG Nabil</div>
     </header>
 
     <nav>
@@ -429,7 +495,27 @@
         </div>
     </div>
 
+    <footer>
+        تم تطوير النظام بواسطة <strong>ENG Nabil</strong>
+    </footer>
+
     <script>
+        const WATERMARK_TEXT = 'ENG Nabil';
+
+        function buildWatermarkGrid() {
+            const overlay = document.getElementById('watermarkOverlay');
+            overlay.innerHTML = '';
+            const count = Math.ceil((window.innerWidth * window.innerHeight) / 45000) + 12;
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.textContent = WATERMARK_TEXT;
+                overlay.appendChild(span);
+            }
+        }
+
+        buildWatermarkGrid();
+        window.addEventListener('resize', buildWatermarkGrid);
+
         let workers = JSON.parse(localStorage.getItem('wages_workers')) || [];
         let attendance = JSON.parse(localStorage.getItem('wages_attendance')) || [];
         let advances = JSON.parse(localStorage.getItem('wages_advances')) || [];
@@ -764,6 +850,9 @@
                 });
                 filename = `سجل_السلف_${today}.csv`;
             }
+
+            rows.push([]);
+            rows.push(['Watermark', WATERMARK_TEXT]);
 
             const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
